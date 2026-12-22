@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Fix: no Home Assistant notification was ever sent, because the Supervisor token did not reach the add-on. The time zone now reaches it too, so "today" in the meal plan follows your local date.
+
 ## 0.2.6
 
 - Meal plan notification never shows a negative count ("1 planned meal moved" instead of "-1 added").
