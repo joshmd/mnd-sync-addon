@@ -4,4 +4,5 @@ WORKDIR /opt/mnd_sync
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["python3", "-m", "app"]
+# with-contenv: s6 clears the environment, so SUPERVISOR_TOKEN and TZ would not reach the app without it
+CMD ["/usr/bin/with-contenv", "python3", "-m", "app"]
